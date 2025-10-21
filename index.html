@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Emulator for Linux - Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for better readability and structure */
+        .guide-section-content {
+            padding-left: 1.5rem;
+            border-left: 2px solid theme('colors.blue.500');
+        }
+        .prose a {
+            color: theme('colors.blue.600');
+            text-decoration: underline;
+        }
+        .prose ul, .prose ol {
+            padding-left: 1.5rem;
+        }
+        .prose h2, .prose h3 {
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+    <div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 bg-white shadow-xl rounded-lg mt-6 mb-10">
+
+        <header class="text-center pb-6 border-b border-gray-200">
+            <h1 class="text-4xl font-extrabold text-blue-700">Android Emulator for Linux</h1>
+            <p class="text-lg text-gray-500 mt-2">A guide for setting up Android Studio for Arknights and other apps</p>
+        </header>
+
+        <main class="prose max-w-none mt-6">
+
+            <section id="description">
+                <h2 class="text-2xl font-bold text-gray-700">Description</h2>
+                <div class="guide-section-content">
+                    <p>I created this guide for the few Linux users wishing to emulate an Android device, with the game Arknights in mind.</p>
+                    <p>Being new to the Linux scene, I struggled and found this option, then tinkered it to a nearly perfect experience (personally, and with a few hiccups). With this guide, I can have something to point other newbies to, instead of giving direct person to person instructions.</p>
+                    <p>Additionally, the Android Studio option is not really known well; people resort to Waydroid, Genymotion, etc. However, these options are either quite difficult to set up or will not work at all for certain GPUs (Waydroid and NVIDIA).</p>
+
+                    <h3 class="text-xl font-semibold text-gray-600">Why should you consider Android Studio?</h3>
+                    <ul class="list-disc ml-6">
+                        <li>First and foremost, it is OS/Linux distribution agnostic – it works on almost everything.</li>
+                        <li>Customizability and the ease of doing it – you can tinker around and create a perfectly fitting emulator for your system, most of the customization is done through an easily readable config file or the GUI (with some limitations).</li>
+                        <li>No adware – With gaming purpose Android emulators on Windows, you can get unnecessary things like ads or AI slop art; Android Studio emulator has none of that, because it was created as a dev creation kit foremost.</li>
+                    </ul>
+
+                    <h3 class="text-xl font-semibold text-gray-600">What are the drawbacks of using Android Studio?</h3>
+                    <ul class="list-disc ml-6">
+                        <li>For playing Arknights, there is no integration with MAA, also there are no hotkeys you can assign for tapping certain regions of the screen (as much as I am aware of).</li>
+                        <li>For people migrating from Windows to Linux, the setup is somewhat more complicated compared to the gaming based Android emulators.</li>
+                    </ul>
+                </div>
+            </section>
+
+            ---
+
+            <section id="setup">
+                <h2 class="text-2xl font-bold text-gray-700">SETUP</h2>
+
+                <h3 class="text-xl font-semibold text-gray-600">Prerequisites</h3>
+                <div class="guide-section-content">
+                    <ol class="list-decimal ml-6">
+                        <li>
+                            <p>You need to enable Virtualization/KVM. This differs based on your motherboard producer, but you can toggle it from your BIOS.</p>
+                            <p class="mt-2 font-medium">Popular motherboard producer weblinks on how to access and toggle it:</p>
+                            <ul class="list-disc ml-6">
+                                <li><a href="https://www.asus.com/support/faq/1043992/" target="_blank">ASUS notebooks</a></li>
+                                <li><a href="https://www.asus.com/support/faq/1043786/" target="_blank">ASUS motherboards (FAQ 1043786)</a></li>
+                                <li><a href="https://www.asus.com/support/faq/1043181/" target="_blank">ASUS motherboards (FAQ 1043181)</a></li>
+                                <li><a href="https://www.dell.com/support/kbdoc/en-ee/000195978/how-to-enable-or-disable-hardware-virtualization-on-dell-systems" target="_blank">DELL</a></li>
+                                <li><a href="https://support.hp.com/us-en/document/ish_5637142-5637191-16" target="_blank">HP</a></li>
+                                <li><a href="https://support.lenovo.com/ee/en/solutions/ht500006" target="_blank">Lenovo</a></li>
+                                <li><a href="https://community.acer.com/kb/articles/14750" target="_blank">Acer</a></li>
+                            </ul>
+
+                            <p class="mt-4">Next, you need to install and enable the KVM packages. Each distribution does things a little differently.</p>
+                            <p class="mt-2 font-medium">Guides on enabling KVM for popular Linux distributions:</p>
+                            <ul class="list-disc ml-6">
+                                <li><a href="https://wiki.debian.org/KVM" target="_blank">Debian and Debian based distributions (e.g. LMDE)</a></li>
+                                <li><a href="https://wiki.archlinux.org/title/KVM" target="_blank">Arch and Arch based distributions</a></li>
+                                <li><a href="https://ubuntu.com/blog/kvm-hyphervisor" target="_blank">Ubuntu</a></li>
+                                <li><a href="https://docs.fedoraproject.org/en-US/quick-docs/virtualization-getting-started/" target="_blank">Fedora and Fedora based distributions</a></li>
+                                <li><a href="https://doc.opensuse.org/documentation/leap/virtualization/html/book-virtualization/cha-qemu-host.html" target="_blank">OpenSUSE</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <p>You need to install a package named “glibc” (unless you already have it installed). Follow your distributions package install route to do so (e.g. <code>sudo apt install glibc</code>).</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3 class="text-xl font-semibold text-gray-600">Install</h3>
+                <p>There are two main ways of installing Android Studio on Linux: Natively or as a Flatpak. The native way is recommended.</p>
+
+                <h4 class="text-lg font-medium text-gray-700 mt-4">1. The Native Way (Recommended)</h4>
+                <div class="guide-section-content">
+                    <ol class="list-decimal ml-6">
+                        <li>Navigate to the website <a href="https://developer.android.com/studio" target="_blank">https://developer.android.com/studio</a>, agree to the terms of service, and download the file.
+                        </li>
+                        <li>Unpack the downloaded file.</li>
+                        <li>Open your terminal and move the install folder to your <code>/opt</code> folder with the command:
+                            <pre class="bg-gray-800 text-white p-3 rounded-lg mt-2 mb-4"><code>sudo mv android-studio /opt</code></pre>
+                        </li>
+                        <li>Create a launcher file (<code>.desktop</code> file) to open the program. Use the command:
+                            <pre class="bg-gray-800 text-white p-3 rounded-lg mt-2 mb-4"><code>nano android-studio.desktop</code></pre>
+                        </li>
+                        <li>Copy and paste the following into the new file:
+                            <pre class="bg-gray-800 text-white p-3 rounded-lg mt-2 mb-4"><code>[Desktop Entry]
+Name=Android Studio
+Comment=Integerated Development Environment for Android
+Exec=/opt/android-studio/bin/studio.sh
+Icon=/opt/android-studio/bin/studio.png
+Terminal=false
+Type=Application
+Categories=Development;IDE</code></pre>
+                        </li>
+                        <li>To save and exit, press CTRL + X and then Y.</li>
+                        <li>Install the created <code>.desktop</code> file using the command:
+                            <pre class="bg-gray-800 text-white p-3 rounded-lg mt-2 mb-4"><code>sudo desktop-file-install android-studio.desktop</code></pre>
+                        </li>
+                        <li>Now you can exit the terminal and launch Android Studio from your search bar/application menu.</li>
+                        <li>Follow the guided install process to the end. It will download the necessary base emulator components as well.</li>
+                    </ol>
+                </div>
+
+                <h4 class="text-lg font-medium text-gray-700 mt-4">2. The Flatpak Way</h4>
+                <p class="text-sm italic text-red-600">(Has issues with updating unless you give it filesystem access and the packages are slightly older)</p>
+                <div class="guide-section-content">
+                    <ol class="list-decimal ml-6">
+                        <li>First you need to have Flatpak installed (check your distribution's setup guide: <a href="https://flatpak.org/setup/" target="_blank">https://flatpak.org/setup/</a>).</li>
+                        <li>After installing and enabling flatpak, you need the apps from Flathub. Run these commands in the terminal:
+                            <pre class="bg-gray-800 text-white p-3 rounded-lg mt-2 mb-4"><code>flatpak install flathub com.google.AndroidStudio
+flatpak run com.google.AndroidStudio</code></pre>
+                        </li>
+                        <li>Follow the guided install process to the end.</li>
+                        <li>Then you need Flatseal, as it will enable you to give permissions (GPU access, etc) to the Android Studio flatpak version. Run these commands in the terminal:
+                            <pre class="bg-gray-800 text-white p-3 rounded-lg mt-2 mb-4"><code>flatpak install flathub com.github.tchx84.Flatseal
+flatpak run com.github.tchx84.Flatseal</code></pre>
+                        </li>
+                        <li>In Flatseal, scroll down and navigate to the Device panel and enable GPU acceleration, Virtualization, and Shared memory.</li>
+                    </ol>
+                </div>
+            </section>
+
+            ---
+
+            <section id="avd-creation">
+                <h2 class="text-2xl font-bold text-gray-700">AVD creation</h2>
+                <p>Now you can finally create your own emulator/device. To do so, open Android Studio.</p>
+
+                <div class="guide-section-content">
+                    <ol class="list-decimal ml-6">
+                        <li>On the first screen you see, click on More Actions and then Virtual Device Manager.
+                        </li>
+                        <li>This is the Device Manager where you create, launch, and edit your emulator devices. The base install may provide one, but it's recommended to ignore or delete it for this use.
+                        </li>
+                        <li>Click on the plus icon in the top left part of the window to create a new device. The next steps will create a device suitable for playing Arknights.</li>
+                        <li>Select the “Tablet” Form Factor, then Pixel Tablet, and click Next.</li>
+                        <li>Name your device, but the important part is to select the newest running API for the device with Google Play Store Services from the dropdown menu (the default choice is not always the newest). Choose the recommended system image.</li>
+                        <li>Now select Additional settings in the top row. This is where you set initial parameters. I recommend:
+                            <ul class="list-disc ml-6 mt-2">
+                                <li>Setting the Device skin to [None].</li>
+                                <li>Giving the emulator Internal storage of around 35 GB.</li>
+                                <li>Setting the Default boot to “Cold”.</li>
+                                <li>Setting Graphics acceleration to “Hardware”.</li>
+                            </ul>
+                            You can also set the CPU cores, VM heap size, and RAM from here.</li>
+                        <li>Once you are done, click Finish. The installer will download the needed iso file and install it for you.</li>
+                        <li>When back on the Device Manager window, click on the “play” triangle button on the right to boot it up for the first time.</li>
+                        <li>Fine-Tuning the Emulator (Config File): Now that the emulator has created a config file, close the emulator, open the Device Manager window again.
+                            <ul class="list-disc ml-6 mt-2">
+                                <li>Click on the three dots next to the triangle icon and select “Show on disk”.</li>
+                                <li>Look for the file named <code>config.ini</code>.</li>
+                                <li>Here you can fine tune the emulator. I would recommend adding or changing these parameters:
+                                    <pre class="bg-gray-800 text-white p-3 rounded-lg mt-2 mb-4 text-sm"><code>hw.audioInput=no  # Fixes poor audio/stuttering by disabling mic
+hw.cpu.ncore=8    # Set to your preferred amount (more cores = faster)
+hw.gpu.enabled=yes # Make sure these are set
+hw.gpu.mode=host   # Make sure these are set
+hw.lcd.height=2160 # Example resolution
+hw.lcd.width=4816  # Example resolution
+hw.ramSize=12288   # RAM allocated in megabytes (12GB example)
+vm.heapSize=1024   # Optional slight performance boost</code></pre>
+                                </li>
+                                <li>Once you are done editing, click save and exit.</li>
+                            </ul>
+                        </li>
+                        <li>Boot up your Android device/emulator once more. It should use all your new parameters.</li>
+                    </ol>
+
+                    <h3 class="text-xl font-semibold text-gray-600">You are done!</h3>
+                    <p>Open up Google Play Store to install apps (like Arknights) and enjoy.</p>
+                    <p class="font-medium text-red-600 mt-2">Important Note: The right menu bar controls the device. The “Power” button is misleading—it does not power off the emulator. Use the X icon above it to do so instead.</p>
+
+                    <h3 class="text-xl font-semibold text-gray-600">Past issues with the emulator</h3>
+                    <ul class="list-disc ml-6">
+                        <li>Some updates can cause visual glitches (on NVIDIA GPUs). To fix it, you can revert to the previous kernel (with the working GPU package) and wait for the next set of updates, or sometimes simply updating Android Studio fixes the issue.</li>
+                        <li>Oct 2025 ABI translation crashes were fixed by updating Android Studio and creating a new device with the latest API (currently 36.1).</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-10 pt-6 border-t border-gray-200 text-gray-500 text-sm">
+            <p>Guide content extracted from the provided "Website.odt" file.</p>
+        </footer>
+    </div>
+</body>
+</html>
